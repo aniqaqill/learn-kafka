@@ -1,0 +1,49 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "type": "timeseries", "title": "Published events / second", "id": 1,
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum by (broker) (rate(eventlab_events_published_total[1m]))", "legendFormat": "{{broker}}"}]
+    },
+    {
+      "type": "timeseries", "title": "Processed events / second", "id": 2,
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum by (broker, consumer, result) (rate(eventlab_events_processed_total[1m]))", "legendFormat": "{{broker}} / {{consumer}} / {{result}}"}]
+    },
+    {
+      "type": "timeseries", "title": "End-to-end latency p95", "id": 3,
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, broker, consumer) (rate(eventlab_end_to_end_latency_seconds_bucket[2m])))", "legendFormat": "{{broker}} / {{consumer}}"}]
+    },
+    {
+      "type": "timeseries", "title": "Synchronous publish latency p95", "id": 4,
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, broker) (rate(eventlab_publish_duration_seconds_bucket[2m])))", "legendFormat": "{{broker}}"}]
+    },
+    {
+      "type": "stat", "title": "Retries", "id": 5,
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 16},
+      "targets": [{"expr": "sum by (broker, consumer) (eventlab_event_retries_total)", "legendFormat": "{{broker}} / {{consumer}}"}]
+    },
+    {
+      "type": "stat", "title": "Dead-lettered events", "id": 6,
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 16},
+      "targets": [{"expr": "sum by (broker, consumer) (eventlab_events_dead_lettered_total)", "legendFormat": "{{broker}} / {{consumer}}"}]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 42,
+  "tags": ["kafka", "rabbitmq", "learning"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "timezone": "browser",
+  "title": "Event-Driven Learning Lab",
+  "uid": "eventlab",
+  "version": 1
+}
+

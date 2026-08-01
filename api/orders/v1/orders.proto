@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package orders.v1;
+
+option go_package = "github.com/aniqaqil/learn-kafka/gen/orders/v1;ordersv1";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
+
+message CreateOrderRequest {
+  string customer_id = 1;
+  string sku = 2;
+  int32 quantity = 3;
+  int64 amount_cents = 4;
+  string failure_mode = 5;
+  int32 processing_delay_ms = 6;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  string event_id = 2;
+  string status = 3;
+  string broker = 4;
+}
+
